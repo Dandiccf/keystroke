@@ -80,6 +80,10 @@ case "${1:-help}" in
     python3 "$ROOT/tests/omarchy45_check.py"
     python3 "$ROOT/tests/menu45_guards_check.py"
     python3 "$ROOT/tests/palette_dmenu45_check.py"
+
+    python3 "$ROOT/tests/i18n_catalog_check.py"
+    python3 "$ROOT/tests/palette_i18n_check.py"
+    python3 "$ROOT/tests/legacy_i18n_check.py"
     python3 "$ROOT/tests/matching_session_check.py"
     python3 "$ROOT/tests/palette_matching_check.py"
     python3 "$ROOT/tests/palette_shortcut_check.py"

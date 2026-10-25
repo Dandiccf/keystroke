@@ -34,6 +34,12 @@ setup, matching works offline.
 
 Requires Omarchy ≥ 4.0.2 (Quickshell 0.3, Qt 6.11). Like every Omarchy plugin, Keystroke runs unsandboxed inside your shell with your permissions; the code is here to read.
 
+## Language
+
+On Omarchy 4.5+, Keystroke follows **Setup → Language** live, without a shell restart. On older Omarchy 4.x installations, it takes the language from the system locale (`LC_ALL`/`LC_MESSAGES`/`LANG`) when the shell starts. The new API is detected before it is loaded, so older shells do not need the new QML types. English and German catalogs cover the palette, settings, bundled provider navigation and conversation controls. Other Omarchy languages fall back to English; regional variants try their base language first. Settings can be found by their translated or English names. Commands, prefixes, saved values, paths, application names, clipboard text and conversation content are not translated.
+
+This localizes Keystroke's own UI; it does not translate arbitrary output from providers or extensions. Extensions can ship their own catalogs using the same Omarchy component. See [Localization](docs/localization.md) to add a language or localize an extension.
+
 ## What it does
 
 <table>
@@ -61,7 +67,7 @@ Requires Omarchy ≥ 4.0.2 (Quickshell 0.3, Qt 6.11). Like every Omarchy plugin,
 - **Keys**: `↑`/`↓` or `Ctrl+P`/`Ctrl+N` move, `PageUp`/`PageDown` jump six rows, `↵` or `→` activates, `Tab` types the selected command's prefix, and while typing a command moves to its next argument, `Ctrl+1`…`Ctrl+8` activate the first to eighth result directly (holding `Ctrl` shows each row's number in place of its icon), `Ctrl+↵` runs a row's alternate action, `Esc` closes, `Ctrl+U` clears the query, `←`/`Backspace` on an empty query goes back, `Del` on an application offers to uninstall it, `Ctrl+,` opens Settings, `Ctrl+K` opens the selected provider's settings.
 - **Destructive Omarchy actions** (shutdown, reboot, logout, hibernate, removals, config resets) ask for confirmation; turn this off in Settings → Omarchy.
 - **Frecency and learned preferences.** Selections of apps, Omarchy commands and hotkeys earn a bounded bonus (14-day half-life), and choosing a result for a query lifts that result the next time the same query is typed or spoken in the same scope. State lives in `~/.local/state/keystroke/usage.json` as hashed ids only, never as query text.
-- **Every `omarchy menu` route works as before**: submenus open scoped (`omarchy menu toggle system`), leaf aliases run immediately (`omarchy menu summon reminder-set`), `apps` opens the Applications provider. Pickers honor `width`/`maxHeight`, multi-selection and serialized live-change callbacks; a new picker request cancels a pending one. Omarchy 4.5 language menus and translated menu labels follow the selected OS language (English names remain searchable), and already-installed entries stay visible but disabled. Keystroke's own settings and provider UI remain in English.
+- **Every `omarchy menu` route works as before**: submenus open scoped (`omarchy menu toggle system`), leaf aliases run immediately (`omarchy menu summon reminder-set`), `apps` opens the Applications provider. Pickers honor `width`/`maxHeight`, multi-selection and serialized live-change callbacks; a new picker request cancels a pending one. Omarchy 4.5 language menus and translated menu labels follow the selected OS language (English names remain searchable), and already-installed entries stay visible but disabled.
 
 ## Smart Match
 
